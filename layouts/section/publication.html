@@ -1,0 +1,132 @@
+{{- define "main" -}}
+
+{{ partial "page_header.html" . }}
+
+<div class="universal-wrapper">
+  <div class="row">
+    <div class="col-lg-12">
+
+      {{ with .Content }}
+      <div class="article-style">{{ . }}</div>
+      {{ end }}
+
+      {{/* Map numeric IDs ("0"-"8") to translated labels */}}
+      {{ $defaults := dict
+        "0" "Uncategorized"
+        "1" "Conference paper"
+        "2" "Journal article"
+        "3" "Preprint"
+        "4" "Report"
+        "5" "Book"
+        "6" "Book section"
+        "7" "Thesis"
+        "8" "Patent"
+      }}
+      {{ $pub_types := dict }}
+      {{ range $idx, $key := site.Data.publication_types.types }}
+        {{ $id := string $idx }}
+        {{ $fallback := index $defaults $id | default $key }}
+        {{ $label := i18n $key | default $fallback }}
+        {{ $pub_types = merge $pub_types (dict $id $label) }}
+      {{ end }}
+      {{ if eq (len $pub_types) 0 }}
+        {{ $pub_types = $defaults }}
+      {{ end }}
+
+      {{/* Collect unique publication types and years from actual pages */}}
+      {{ range .Pages.ByDate.Reverse }}
+        {{ $y := .Date.Format "2006" }}
+        {{ $.Scratch.SetInMap "years" $y $y }}
+        {{ range (.Params.publication_types | default (slice "0")) }}
+          {{ $t := string . }}
+          {{ $.Scratch.SetInMap "types" $t $t }}
+        {{ end }}
+      {{ end }}
+
+      <div class="form-row mb-4">
+        <div class="col-auto">
+          <input id="pub-search-input" type="search" class="form-control form-control-sm" placeholder="{{ i18n "search_placeholder" | default "Search..." }}" autocapitalize="off" autocomplete="off" autocorrect="off" role="textbox" spellcheck="false">
+        </div>
+        <div class="col-auto">
+          <select id="pub-type-select" class="form-control form-control-sm">
+            <option value="*">{{ i18n "pub_type" | default "Type" }}</option>
+            {{ with $.Scratch.GetSortedMapValues "types" }}
+              {{ range $id := sort . }}
+                <option value="{{ $id }}">
+                  {{ index $pub_types $id | default $id }}
+                </option>
+              {{ end }}
+            {{ end }}
+          </select>
+        </div>
+        <div class="col-auto">
+          <select id="pub-year-select" class="form-control form-control-sm">
+            <option value="*">{{ i18n "date" | default "Date" }}</option>
+            {{ with $.Scratch.GetSortedMapValues "years" }}
+              {{ range $year := sort . "" "desc" }}
+                <option value="{{ $year }}">{{ $year }}</option>
+              {{ end }}
+            {{ end }}
+          </select>
+        </div>
+      </div>
+
+      <div id="pub-list-container">
+        {{ range $index, $item := .Pages.ByDate.Reverse }}
+          {{ $types := slice }}
+          {{ range ($item.Params.publication_types | default (slice "0")) }}
+            {{ $types = $types | append (string .) }}
+          {{ end }}
+          {{ $year := $item.Date.Format "2006" }}
+
+          <div class="pub-filter-item col-lg-12 px-0" data-types="{{ delimit $types "," }}" data-year="{{ $year }}">
+            {{ if templates.Exists "partials/functions/render_view.html" }}
+              {{ partial "functions/render_view" (dict "page" $ "item" $item "view" ($.Params.view | default "citation") "index" $index) }}
+            {{ else }}
+              <div class="pub-list-item view-citation" style="margin-bottom: 1rem">
+                <i class="far fa-file-alt pub-icon" aria-hidden="true"></i>
+                <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+                ({{ $year }}){{ with $item.Params.publication }}, <em>{{ . | markdownify }}</em>{{ end }}.
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const searchInput = document.getElementById('pub-search-input');
+    const typeSelect = document.getElementById('pub-type-select');
+    const yearSelect = document.getElementById('pub-year-select');
+    const items = Array.from(document.querySelectorAll('#pub-list-container .pub-filter-item'));
+
+    function applyFilters() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      const selectedType = typeSelect.value;
+      const selectedYear = yearSelect.value;
+
+      items.forEach(function (el) {
+        const types = (el.getAttribute('data-types') || '').split(',');
+        const year = el.getAttribute('data-year') || '';
+        const text = (el.textContent || '').toLowerCase();
+
+        const matchesType = selectedType === '*' || types.includes(selectedType);
+        const matchesYear = selectedYear === '*' || year === selectedYear;
+        const matchesSearch = !query || text.includes(query);
+
+        el.style.display = (matchesType && matchesYear && matchesSearch) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    typeSelect.addEventListener('change', applyFilters);
+    yearSelect.addEventListener('change', applyFilters);
+  })();
+</script>
+
+{{- end -}}
+

@@ -57,6 +57,8 @@ url_video:
 links:
 - name: Information and program
   url:  https://www.tresor.economie.gouv.fr/Evenements/2026/12/09/presentation-du-rapport-sur-les-enjeux-economiques-de-l-adaptation-au-changement-climatique
+- name: Report
+  url: https://www.economie.gouv.fr/actualites/publication-dun-rapport-sur-les-enjeux-economiques-lies-au-changement-climatique
 # Markdown Slides (optional).
 #   Associate this event with Markdown slides.
 #   Simply enter your slide deck's filename without extension.
