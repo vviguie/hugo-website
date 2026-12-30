@@ -15,7 +15,7 @@ advanced:
 ---
 
 
-
+- Since 2026 Member of the [Haut Conseil pour le Climat](https://www.hautconseilclimat.fr/) (French High Committee on Climate Change)
 - Since 2025 Member of the scientific council of the [institut des Mathématiques pour la Planète Terre](https://impt.math.cnrs.fr/)
 - Since 2020 Member of the scientific council of the [GREC Île de France](https://www.uvsq.fr/territoire-et-climat-le-grec-en-ile-de-france)
 
