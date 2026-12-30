@@ -89,7 +89,7 @@ email: "viguie[at]centre-cired.fr"
 highlight_name: false
 ---
 
-I am a professor of [Ecole des Ponts ParisTech](https://www.ecoledesponts.fr/), doing research on climate change economics, and am the deputy director of the  [Centre International de recherche sur l'environnement et le développement, (CIRED)](https://www.centre-cired.fr).  
+I am a professor of [Ecole des Ponts ParisTech](https://www.ecoledesponts.fr/), doing research on climate change economics, and am the deputy director of the  [Centre International de recherche sur l'environnement et le développement, (CIRED)](https://www.centre-cired.fr). I am also a member of the [Haut Conseil pour le Climat](https://www.hautconseilclimat.fr/) (French High Committee on Climate Change), following my appointment by the French Prime Minister in December 2026.
 
 {{< icon name="book-open" pack="fas" >}}   I use economic modelling, GIS and data science, interdisciplinary integrated assessment models, as well as stakeholder analysis to address salient research questions on environmental urban policies, such as :
 - the effectiveness of adaptation strategies
